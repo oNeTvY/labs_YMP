@@ -1,0 +1,53 @@
+#перестановка n чисел в лексикографическом поярдке
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int min(vector<int>& numbers,int l, int r, int pivot){
+    int min_index = -1;
+    for (int i = l; i < r; i++) {
+        if (numbers[i] > pivot) {
+            if (min_index == -1 || numbers[i] < numbers[min_index]) {
+                min_index = i;
+            }
+        }
+    }
+    return min_index;
+}
+
+int main(){
+    int n,zapom;
+    cout<< "Введите число n: ";
+    cin>>n;
+    int x = n - 1;
+    cout<<endl;
+    vector<int> numbers(n);
+    for(int i = 0; i <n; i++){
+        numbers[i]=i + 1;
+    }
+
+    for(int i = 0; i < n; i++){
+    cout<<numbers[i]<<' ';
+    }   
+            cout<<endl;
+
+        
+    while (x > 0){
+        if (numbers[x] > numbers[x - 1]){
+            swap(numbers[x - 1], numbers[min(numbers,x , n, numbers[x - 1])]);
+            reverse(numbers.begin() + x, numbers.end());
+
+            for(int i = 0; i < n; i++){
+                cout<<numbers[i]<<' ';
+            }   
+            cout<<endl;
+            x = n - 1;
+        }
+        else{
+            x -= 1;
+        }
+}
+    return 0;
+
+}
